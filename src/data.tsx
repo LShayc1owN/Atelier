@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from './controls.js'
 import { Dialog } from './feedback.js'
@@ -67,15 +67,25 @@ function Picture({ image, onPreview, labels }: {
   onPreview?: () => void
 }) {
   const [state, setState] = useState<'loading' | 'loaded' | 'failed'>('loading')
+  const retry = useRef(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!retry.current || state === 'loading') return
+    retry.current = false
+    if (document.activeElement === document.body) trigger.current?.focus()
+  }, [state])
   if (state === 'failed') return <div className="at-image-error" role="status">
     {labels.failed}
-    <Button variant="secondary" onClick={() => setState('loading')}>{labels.retry}</Button>
+    <Button variant="secondary" onClick={() => {
+      retry.current = true
+      setState('loading')
+    }}>{labels.retry}</Button>
   </div>
   const picture = <img src={image.src} alt={image.alt} onError={() => setState('failed')}
     onLoad={() => setState('loaded')} />
   return <>
     {state === 'loading' && <span role="status">{labels.loading}</span>}
-    {onPreview ? <button type="button" onClick={onPreview} disabled={state !== 'loaded'}>
+    {onPreview ? <button ref={trigger} type="button" onClick={onPreview} disabled={state !== 'loaded'}>
       {picture}
     </button> : picture}
   </>

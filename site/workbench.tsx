@@ -55,7 +55,7 @@ export function Workbench() {
   }))
   const stale = Boolean(error) || data === disconnectedAt
   return <div className="desk" data-detail={detail}>
-    <Studio online={!stale} busy={loading} onToggle={() => connect(!stale)}>
+    <Studio online={!stale} busy={loading} reconnecting={stale && loading && !offline.current} onToggle={() => connect(!stale)}>
       <h1>图纸工作台</h1>
       <MetricGroup items={[{ label: '全部图纸', value: rows.length }, ...metrics]} />
     </Studio>

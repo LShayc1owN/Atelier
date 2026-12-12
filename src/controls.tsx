@@ -145,17 +145,23 @@ export function CopyButton({
   value, children = '复制', successLabel = '已复制', errorLabel = '复制失败，请手动选择', ...props
 }: CopyButtonProps) {
   const [result, setResult] = useState('')
+  const version = useRef(0)
+  useEffect(() => {
+    setResult('')
+    return () => { version.current += 1 }
+  }, [value])
   useEffect(() => {
     if (!result) return
     const timer = setTimeout(() => setResult(''), 2400)
     return () => clearTimeout(timer)
   }, [result])
   return <Button variant="quiet" {...props} onClick={async () => {
+    const attempt = ++version.current
     try {
       await navigator.clipboard.writeText(value)
-      setResult(successLabel)
+      if (attempt === version.current) setResult(successLabel)
     } catch {
-      setResult(errorLabel)
+      if (attempt === version.current) setResult(errorLabel)
     }
   }}><span aria-live="polite">{result || children}</span></Button>
 }

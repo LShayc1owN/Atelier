@@ -78,6 +78,7 @@ export const catalog = entries.map(([name, label, group, description, props]) =>
   const example = source.split('export function ' + id + '()')[1].split('\nexport function')[0].trim()
   const components = entries.map(([key]) => key).filter(key => example.includes('<' + key))
   const code = [
+    '// 在应用外层容器添加 className="at-theme"。',
     example.includes('useState(') && "import { useState } from 'react'",
     `import { ${components.join(', ')} } from '@atelier-ui/web'`,
     "import '@atelier-ui/web/style.css'"

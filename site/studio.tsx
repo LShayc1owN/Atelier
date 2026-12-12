@@ -8,15 +8,16 @@ const drawing = (lit: boolean) => 'data:image/svg+xml;charset=utf-8,' +
 const off = drawing(false)
 const on = drawing(true)
 
-export function Studio({ online, onToggle, children, busy }: {
+export function Studio({ online, onToggle, children, busy, reconnecting }: {
   online: boolean
   onToggle: () => void
   busy?: boolean
+  reconnecting?: boolean
   children: ReactNode
 }) {
   return <div className="studio">
     <AmbientStatus state={online ? 'online' : 'offline'}
-      label={online ? '工作室在线' : '连接已断开'} tone={online ? 'success' : 'warning'}
+      label={reconnecting ? '正在重新连接' : online ? '工作室在线' : '连接已断开'} tone={online ? 'success' : 'warning'}
       scene={state => <div className="drawing">
         <img src={off} alt="" />
         <img src={on} alt="" style={{ opacity: state === 'online' ? 1 : 0 }} />

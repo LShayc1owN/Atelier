@@ -18,18 +18,24 @@ export function useResource<T>(key: string, load: (key: string, signal: AbortSig
   const [attempt, setAttempt] = useState(0)
   const [snapshot, setSnapshot] = useState<Snapshot<T>>({ key, loading: true })
   const loader = useRef(load)
+  const cancelled = useRef(false)
   const active = useRef<AbortController | null>(null)
   const refresh = useCallback(() => {
     active.current?.abort()
+    cancelled.current = false
     setAttempt(n => n + 1)
   }, [])
   const cancel = useCallback(() => {
+    cancelled.current = true
     active.current?.abort()
     setSnapshot(old => old.loading ? { ...old, loading: false } : old)
   }, [])
   useEffect(() => { loader.current = load }, [load])
 
+  useEffect(() => { cancelled.current = false }, [key])
   useEffect(() => {
+    // refresh() and cancel() may be batched into a single React render.
+    if (cancelled.current) return
     const abort = new AbortController()
     active.current = abort
     const { signal } = abort

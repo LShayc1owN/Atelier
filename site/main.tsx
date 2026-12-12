@@ -10,11 +10,11 @@ import '../src/layout.css'
 import './site.css'
 import { catalog, groups } from './catalog.js'
 import { Studio } from './studio.js'
-import { Workbench } from './workbench.js'
+import { Scenarios } from './scenarios.js'
 import { Guide, Skills } from './guide.js'
 
-const pages = { components: '组件库', examples: '工作台示例', guide: '设计规范', skills: 'Skills' }
-type Page = keyof typeof pages
+const pages = { components: '组件库', examples: '应用示例', guide: '设计规范', skills: 'Skills' }
+type Page = keyof typeof pages | 'materials' | 'settings'
 const themes = [
   { value: 'system', label: '自动' },
   { value: 'light', label: '浅色' },
@@ -23,11 +23,12 @@ const themes = [
 
 function currentPage(): Page {
   const key = location.hash.slice(1)
-  return Object.hasOwn(pages, key) ? key as Page : 'components'
+  return (Object.hasOwn(pages, key) || key === 'settings' || key === 'materials') ? key as Page : 'components'
 }
 
 function App() {
   const [page, setPage] = useState(currentPage)
+  const section = page === 'materials' || page === 'settings' ? 'examples' : page
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('atelier:theme') || 'system' } catch { return 'system' }
   })
@@ -40,7 +41,7 @@ function App() {
     document.documentElement.dataset.theme = theme
     try { localStorage.setItem('atelier:theme', theme) } catch { /* session only */ }
   }, [theme])
-  useEffect(() => { document.title = `Atelier · ${pages[page]}` }, [page])
+  useEffect(() => { document.title = `Atelier · ${pages[section]}` }, [page])
   return <>
     <a className="skip" href="#content" onClick={e => {
       e.preventDefault()
@@ -50,17 +51,17 @@ function App() {
       <a className="wordmark" href="#components">Atelier</a>
       <span className="version">v0.1.0</span>
       <nav aria-label="主导航">{Object.entries(pages).map(([key, label]) =>
-        <a href={'#' + key} key={key} aria-current={page === key ? 'page' : undefined}>{label}</a>)}</nav>
+        <a href={'#' + key} key={key} aria-current={section === key ? 'page' : undefined}>{label}</a>)}</nav>
       <div className="theme"><FilterBar label="外观" options={themes} value={theme} onValueChange={setTheme} /></div>
     </header>
     <main id="content" tabIndex={-1}>
       {page === 'components' && <Library />}
-      {page === 'examples' && <Workbench />}
+      {section === 'examples' && <Scenarios view={page} />}
       {page === 'guide' && <Guide />}
       {page === 'skills' && <Skills />}
     </main>
     <footer className="at-line"><span>Atelier · Web 组件库</span>
-      <span>© 2026 L1n Shay　 Main Worker · Codex</span>
+      <span>Lin Shay　 Main Worker · Codex</span>
     </footer>
   </>
 }
