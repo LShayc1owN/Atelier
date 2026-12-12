@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atelier · 组件接入"
+  short_description: "在 React 和 TypeScript 项目中接入 Atelier 的组件与主题"
+  default_prompt: "用 $atelier-components 在当前页面接入可搜索的图纸列表和窄屏详情。"
