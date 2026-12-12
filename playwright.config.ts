@@ -9,7 +9,8 @@ export default defineConfig({
     actionTimeout: 5500,
     baseURL: 'http://127.0.0.1:4173',
     viewport: { width: 1360, height: 960 },
-    launchOptions: { channel: process.env.ATELIER_BROWSER || 'chrome' },
+    browserName: process.env.ATELIER_BROWSER === 'webkit' ? 'webkit' : 'chromium',
+    launchOptions: process.env.ATELIER_BROWSER === 'webkit' ? {} : { channel: process.env.ATELIER_BROWSER || 'chrome' },
     trace: 'retain-on-failure'
   },
   webServer: {

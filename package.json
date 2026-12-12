@@ -8,7 +8,8 @@
   ],
   "files": [
     "dist",
-    ".agents/skills"
+    ".agents/skills",
+    "scripts/install-skills.mjs"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,11 +28,12 @@
     "build:lib": "tsc -p tsconfig.build.json && node scripts/styles.mjs",
     "build": "npm run check && npm run build:lib && vite build && node scripts/offline.mjs",
     "prepack": "npm run build:lib",
-    "test": "playwright test"
+    "test": "playwright test",
+    "verify:package": "npm run build && npm pack --ignore-scripts --silent && node scripts/verify-package.mjs"
   },
   "peerDependencies": {
-    "react": ">=18.2.0",
-    "react-dom": ">=18.2.0"
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
@@ -48,5 +50,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LShayc1owN/Atelier.git"
-  }
+  },
+  "contributors": [
+    "Lin Shay (https://github.com/LShayc1owN)"
+  ]
 }

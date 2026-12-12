@@ -85,7 +85,11 @@ function Picture({ image, onPreview, labels }: {
     onLoad={() => setState('loaded')} />
   return <>
     {state === 'loading' && <span role="status">{labels.loading}</span>}
-    {onPreview ? <button ref={trigger} type="button" onClick={onPreview} disabled={state !== 'loaded'}>
+    {onPreview ? <button ref={trigger} type="button" onClick={event => {
+      // WebKit does not automatically focus buttons on pointer activation.
+      event.currentTarget.focus({ preventScroll: true })
+      onPreview()
+    }} disabled={state !== 'loaded'}>
       {picture}
     </button> : picture}
   </>

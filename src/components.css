@@ -218,7 +218,7 @@
 .at-ambient .at-status::before { background: var(--at-ambient-dot, #c5daff); }
 .at-ambient .at-status[data-tone="success"]::before { background: var(--at-ambient-success, #7bffcb); }
 .at-ambient .at-status:is([data-tone="warning"], [data-tone="danger"])::before { background: var(--at-ambient-warning, #ffca7d); }
-.at-ambient .at-button[data-variant="quiet"] { font-size: var(--at-caption); margin-right: -.65em; }
+.at-ambient .at-button[data-variant="quiet"] { font-size: var(--at-caption); }
 .at-ambient :focus-visible { outline-color: var(--at-ambient-ink, white); }
 .at-disclosure { border-top: 1px solid var(--at-line); font-size: var(--at-body); }
 .at-disclosure > button {

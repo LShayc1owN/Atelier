@@ -4,11 +4,17 @@
 
 面向专业 Web 工具的 React 组件库与四个 Codex Skills。原型来自 Accord 制图工作室，提取了连续画布、可折叠的信息层级和保留操作位置的交互。组件库不含图标、品牌标识或业务插画。示例里的灯由连接状态控制。
 
+![Atelier 组件目录与制图室](docs/atelier.png)
+
+[接入指南](docs/web.md) · [版本记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.md)
+
 ## 本地预览
 
-使用 Node.js 22.12+ 和 npm，在仓库根目录运行以下命令。
+使用 Node.js 22.12+ 和 npm。已有源码时从第三条命令开始。
 
 ```sh
+git clone https://github.com/LShayc1owN/Atelier.git
+cd Atelier
 npm ci
 npm run dev
 ```
@@ -49,7 +55,7 @@ export function Draft({ save, saving }: { save: () => void; saving: boolean }) {
 | 数据展示 | MetricGroup、PropertyList、Disclosure、Timeline、Gallery |
 | 异步读取 | useResource |
 
-每个组件有[可运行的示例](site/examples.tsx)。示例站的「复制代码」提供对应的 TSX，在已有 `at-theme` 容器下使用。默认用文字操作，Button 的 leading、trailing，IndexList 行的 leading 和 Disclosure 的 indicator 可在将来接入品牌图形。
+每个组件有[可运行的示例](https://github.com/LShayc1owN/Atelier/blob/main/site/examples.tsx)。示例站的「复制代码」提供对应的 TSX，在已有 `at-theme` 容器下使用。默认用文字操作，Button 的 leading、trailing，IndexList 行的 leading 和 Disclosure 的 indicator 可在将来接入品牌图形。
 
 ## Skills
 
@@ -59,6 +65,24 @@ export function Draft({ save, saving }: { save: () => void; saving: boolean }) {
 - `$atelier-components` 接入组件、主题和响应式结构。
 - `$atelier-interaction` 处理请求、焦点和异常恢复。
 - `$atelier-review` 验收实际页面并报告可复现的问题。
+
+从源码根目录选择一种安装方式。安装器不会覆盖已有同名技能。也可在已安装组件包的项目中使用 `node node_modules/@atelier-ui/web/scripts/install-skills.mjs .`。
+
+```sh
+node scripts/install-skills.mjs ../my-project
+node scripts/install-skills.mjs ../another-project atelier-review
+node scripts/install-skills.mjs --user
+```
+
+新开 Codex 会话后可以直接输入 `$atelier-review 检查阅读偏好在大字号和存储受限时的表现`。
+
+## 应用示例
+
+- **图纸工作台**用一盏灯表示同步状态。断网时保留数据，重新读取成功后再亮灯。
+- **材料样本室**将当前选择的材质组成一叠样本，支持批量选择、撤销和放大预览。
+- **阅读偏好**实时预览字号与行距。保存失败时保留编辑内容。
+
+演示使用本地数据。图纸状态刷新页面后还原，阅读偏好保存在浏览器中。设计与组件适用于支持 CSS 容器查询、light-dark() 和原生 dialog 的现代浏览器。
 
 ## 署名
 
