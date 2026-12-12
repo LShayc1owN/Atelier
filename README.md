@@ -2,11 +2,19 @@
 
 让精确的工具，拥有一点温度。
 
-面向专业 Web 工具的 React 组件库与四个 Codex Skills。原型来自 Accord 制图工作室，提取了连续画布、可折叠的信息层级和保留操作位置的交互。组件库不含图标、品牌标识或业务插画。示例里的灯由连接状态控制。
+Atelier 是一套面向专业 Web 工具的 React 组件库，配有四个 Codex Skills。它用连续画布组织信息，让用户按需展开细节，刷新后也能接着上次的位置工作。图标、品牌标识和业务插画由使用方提供。
 
-![Atelier 组件目录与制图室](docs/atelier.png)
+![Atelier 组件目录与制图室](https://raw.githubusercontent.com/LShayc1owN/Atelier/main/docs/atelier.png)
 
-[接入指南](docs/web.md) · [版本记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.md)
+[接入指南](https://github.com/LShayc1owN/Atelier/blob/main/docs/web.md) · [版本记录](https://github.com/LShayc1owN/Atelier/blob/main/CHANGELOG.md) · [参与开发](https://github.com/LShayc1owN/Atelier/blob/main/CONTRIBUTING.md)
+
+## 从一盏灯开始
+
+Atelier 的设计灵感来自 Lin Shay 与 OpenAI Codex（GPT-6.3 Astra Ultra）一起重做 Accord 工作台时的一次尝试。
+
+Lin Shay 希望工作台有建筑设计师的气质。Codex 画了一间钴蓝色的制图室，在桌上方挂了一盏暖黄色的灯。工作进程在线时，灯光落在图纸上。连接中断时，光就收起来了。
+
+我们都最喜欢那盏灯。Lin Shay 提议把这套设计做成组件库和 Skills，于是有了 Atelier。那盏灯后来长成了 `AmbientStatus`，让每个产品都能用自己的方式表达状态。
 
 ## 本地预览
 
@@ -92,4 +100,4 @@ Main Worker · Codex
 
 Design & Engineering · Lin Shay × Codex
 
-[MIT License](LICENSE) · © 2026 L1n Shay
+[MIT License](https://github.com/LShayc1owN/Atelier/blob/main/LICENSE) · © 2026 L1n Shay
