@@ -1,25 +1,27 @@
 ---
 name: atelier-design
-description: 为采用 Atelier 风格的 Web 产品设计信息层级、操作路径、布局和视觉语言。适用于从需求到界面方案，以及消除工作台、编辑器或管理页面的模板感。
+description: Design the information hierarchy, workflows, layout, and visual language of an Atelier-style web product. Use when turning requirements into an interface or giving a workbench, editor, or admin page a distinctive design.
 ---
 
-# Atelier 界面设计
+# Atelier interface design
 
-先看产品已有界面、用户任务和数据。明确用户现在看什么、需要做什么、怎样知道完成了。保留已有品牌和业务词汇。方案说明这些判断怎样影响布局。用户要求实现时，继续在原项目落地。
+Use the user’s preferred language, defaulting to English. For Chinese, follow the [Simplified Chinese guide](SKILL.zh-CN.md).
 
-## 从工作顺序决定结构
+Start with the existing interface, the user’s task, and the data. What does the user need to see first? What can they do next? How will they know it worked? Preserve the product’s branding and terminology. Explain how those answers shape the layout. If the user asks for implementation, carry it through in the existing project.
 
-- 密集任务以索引和详情共享一张画布。搜索、筛选、匹配数留在索引；标题、状态、下一步跟随对象。只有需要并排比较时才增加栏数。
-- 错误先展示原因、影响和恢复入口，进一步解释与技术凭据逐层展开。关键阻塞不能只藏在折叠区里。
-- 低密度设置以主题分段、字段对齐和一处保存反馈为主。内容库让内容本身占据视野。避免给每个场景套同一张概览或三列数字卡。
-- 先安排最窄状态。列表进入详情后仍要能返回原位置。长标题、同名对象和放大字体要在真实文案下排版。
+## Let the workflow shape the layout
 
-## 把性格放在有意义的细节上
+- For dense tasks, put the index and details on one canvas. Keep search, filters, and the match count with the index. Keep the title, status, and next action with the selected item. Add columns only for side-by-side comparisons.
+- When something fails, show the cause, the impact, and a way to recover first. Reveal explanations and diagnostic details on demand. Keep blockers visible even when details are collapsed.
+- For a short settings page, group related fields, align them, and show save feedback in one place. In a library, give the content most of the space. Avoid repeating the same overview or three columns of metric cards across screens.
+- Start with the narrowest layout. Let users return from details to their previous place in the list. Test real copy, including long titles and items with identical names, at larger text sizes.
 
-选一个产品独有的可见对象，说明它反映哪个真实状态、何时变化、失效时显示什么。制图室用台灯回应连接；素材库可以让底片随选择变化。没有可信状态来源就保留静态表达。场景是附加信息，状态同时用文字表达。品牌、图标与业务插画由使用方提供。
+## Give a meaningful detail a distinctive role
 
-采用暖白或深灰画布、系统字体、等宽数字和细线。正文与辅助层靠字重、间距区分。钴蓝优先用于焦点、选中和主要操作，允许按产品重设。先用 4px 间距单位、9–12px 控件与行圆角、16px 大面板试排。面板边界只在内容确实需要独立阅读时出现。
+Choose one visible object that belongs to this product. Define the state it represents, when it changes, and what it shows if the data becomes unavailable. A drafting-room lamp can reflect connectivity. A filmstrip in a media library can change with the selection. Keep the detail static if there is no reliable signal. Always state the status in text as well. Use branding, icons, and illustrations supplied by the product team.
 
-## 交付前
+Start with a warm white or charcoal canvas, system fonts, tabular numerals, and fine rules. Distinguish body text from supporting text through weight and spacing. Reserve cobalt blue for focus, selection, and primary actions unless the product calls for a different accent. Try a 4px spacing scale, 9–12px corner radii for controls and rows, and 16px for large panels. Add a panel boundary only when the content needs to be read separately.
 
-用一条真实任务走完入口、操作、结果和恢复。去掉品牌名再看，用户能否通过数据、顺序和细节认出产品？交付时说明场景取舍、关键状态与窄屏行为，明确仍需产品确认的假设。
+## Before delivery
+
+Walk through one real task from entry to action, result, and recovery. Hide the brand name. Can a user still recognize the product by its data, sequence of actions, and details? Explain the choice of visual cue, key states, and narrow-screen behavior. Flag assumptions that still need product input.

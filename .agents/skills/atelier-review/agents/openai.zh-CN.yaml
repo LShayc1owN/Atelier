@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atelier · 设计验收"
+  short_description: "审查 Atelier 页面的视觉层级、键盘操作、窄屏适配与异常恢复"
+  default_prompt: "用 $atelier-review 验收工作台在键盘、深色和窄屏大字下的主要操作。"

@@ -1,23 +1,25 @@
 ---
 name: atelier-interaction
-description: 设计或修复 Atelier 及类似 Web 工作台的异步交互、请求竞态、离线恢复、焦点与操作连续性。适用于刷新、筛选、切换对象、重试与弹窗的行为问题。
+description: Design or fix asynchronous interactions, request races, offline recovery, and focus management in Atelier and similar web workbenches. Use for problems with refreshes, filtering, switching items, retries, or dialogs.
 ---
 
-# Atelier 交互与状态
+# Atelier interaction and state
 
-先确定对象身份、意图和数据来源。把当前选择、可见结果、详情、在途请求、上次成功快照分开。只展开与当前流程有关的分支。
+Use the user’s preferred language, defaulting to English. For Chinese, follow the [Simplified Chinese guide](SKILL.zh-CN.md).
 
-## 读取与写入
+Identify the item, the user’s intent, and the source of the data. Track the current selection, visible results, details, in-flight requests, and last successful snapshot separately. Cover the branches relevant to this workflow.
 
-- 首次读取没有快照时显示加载或可重试错误。刷新仍展示同一对象的成功快照，失败说明数据截至何时。连接不可靠时同步更新文字和环境状态，复核依赖新鲜数据的操作。
-- 读取可用 useResource(key, load)。load 是稳定函数，接收 key 和 AbortSignal。把影响数据身份的工作区、对象和版本纳入 key。将 signal 传给 fetch，非成功响应显式抛错。切换身份时旧数据不可闪现。检查 A 慢 B 快、旧请求忽略取消、组件卸载、相同 key 连续刷新。
-- 写入在事件或表单提交处防重。Button 的 loading 保持宽度和焦点，不代替业务防重。区分已提交、已确认与结果未知。超时先核对结果，避免重复写入。取消等待不等于撤回服务端操作。
-- 筛选和关键词可以独立取消。刷新导致选中对象移出筛选时保留详情并提供定位，真正删除时说明原因并选择安全的焦点落点。
+## Reads and writes
 
-## 保留操作位置
+- On first load with no snapshot, show progress or an error with a retry action. During a refresh, keep the last successful snapshot for that same item visible. If the refresh fails, show when the data was last updated. When connectivity is unreliable, update the status text and visual cue together and check which actions require fresh data.
+- For reads, consider `useResource(key, load)`. Keep `load` stable. It receives the key and an `AbortSignal`. Include the workspace, item, and version in the key when they affect which data to load. Pass the signal to `fetch` and throw on unsuccessful responses. Never flash the previous item’s data when switching. Test a slow A followed by a fast B, a request that ignores cancellation, unmounting, and repeated refreshes with the same key.
+- Guard against duplicate writes in the event or form submission handler. The `loading` prop on `Button` preserves width and focus. The application still needs to prevent duplicate submissions. Distinguish submitted, confirmed, and unknown outcomes. After a timeout, check the outcome before retrying. A server operation may continue after the client stops waiting.
+- Let users clear filters and search terms independently. If a refresh moves the selected item out of the results, keep its details visible and offer a way to locate it. If the item was deleted, explain what happened and move focus to a safe target.
 
-同一条目使用稳定 id。局部刷新保留滚动、编辑、展开和焦点。折叠记忆按业务作用域分键，不存敏感内容。窄屏返回优先聚焦原条目，不可见时回到筛选入口。弹窗只由最上层处理 Esc，关闭后恢复触发点。斜杠快捷键避开正在输入的字段、快捷键组合与输入法候选状态。
+## Preserve the user’s place
 
-## 验证
+Give each item a stable ID. Preserve scroll position, edits, expanded sections, and focus across partial refreshes. Scope saved disclosure state to the relevant project or object and keep sensitive content out of storage. On narrow screens, return focus to the original item or, if it is hidden, to the filter control. Only the topmost dialog handles Escape. Restore focus to its trigger on close. Ignore the slash shortcut in editable fields, during input method composition, and when modifier keys are held.
 
-选择最容易丢失操作的一条路径，用可控延迟、断网或替身服务验证。记录触发顺序、可见反馈、恢复操作及最终选中项。明确区分模拟结果和已验证的真实服务行为。
+## Verify recovery
+
+Choose the path most likely to interrupt the user’s work. Reproduce it with controlled delays, a disconnected network, or a test service. Record the sequence of actions, visible feedback, recovery steps, and final selection. Identify which observations came from simulations and which were verified against the real service.

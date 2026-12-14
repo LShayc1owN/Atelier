@@ -67,12 +67,18 @@ async function verify(version, examples) {
     '@types/react@' + major, '@types/react-dom@' + major
   ], { cwd: root, stdio: 'inherit' })
   const pkg = join(root, 'node_modules/@atelier-ui/web')
-  assert.deepEqual((await readdir(join(pkg, '.agents/skills'))).sort(),
-    ['atelier-components','atelier-design','atelier-interaction','atelier-review'])
+  const skills = ['atelier-components','atelier-design','atelier-interaction','atelier-review']
+  assert.deepEqual((await readdir(join(pkg, '.agents/skills'))).sort(), skills)
   const target = join(root, 'consumer')
   const installer = join(pkg, 'scripts/install-skills.mjs')
   execFileSync(process.execPath, [installer, target])
-  assert.equal((await readdir(join(target, '.agents/skills'))).length, 4)
+  assert.deepEqual((await readdir(join(target, '.agents/skills'))).sort(), skills)
+  for (const skill of skills) {
+    for (const file of ['SKILL.md', 'SKILL.zh-CN.md', 'agents/openai.yaml', 'agents/openai.zh-CN.yaml']) {
+      const path = join('.agents/skills', skill, file)
+      assert.equal(await readFile(join(target, path), 'utf8'), await readFile(join(repo, path), 'utf8'), path)
+    }
+  }
   assert.throws(() => execFileSync(process.execPath, [installer, target], {stdio:'ignore'}))
   const installed = await import(pathToFileURL(join(pkg, 'dist/index.js')).href)
   assert.deepEqual(Object.keys(installed).sort(), expected.sort())

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Atelier · 界面设计"
-  short_description: "梳理专业 Web 工具的信息层级与布局，设计表达真实状态的视觉细节"
-  default_prompt: "用 $atelier-design 为图纸校对工具设计从发现问题到修正的工作流。"
+  display_name: "Atelier · Interface Design"
+  short_description: "Design layouts and status cues around real workflows"
+  default_prompt: "Use $atelier-design to design a drawing review workflow from spotting a problem to fixing it."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atelier · 交互与状态"
+  short_description: "完善 Atelier 页面在请求过期、离线重试和焦点切换时的行为"
+  default_prompt: "用 $atelier-interaction 让当前工作台在刷新失败后保留内容，检查快速切换对象。"

@@ -10,9 +10,9 @@ Atelier 是一套面向专业 Web 工具的 React 组件库，配有四个 Codex
 
 ## 从一盏灯开始
 
-Atelier 的设计灵感来自 Lin Shay 与 OpenAI Codex（GPT-6.3 Astra Ultra）一起重做 Accord 工作台时的一次尝试。
+最早提出 Atelier 这套设计风格的是 GPT-6.3 Astra Ultra。当时，它正在 OpenAI Codex 里帮 Lin Shay 重做 Accord 工作台的视觉设计。
 
-Lin Shay 希望工作台有建筑设计师的气质。Codex 画了一间钴蓝色的制图室，在桌上方挂了一盏暖黄色的灯。工作进程在线时，灯光落在图纸上。连接中断时，光就收起来了。
+Lin Shay 希望工作台有建筑设计师的气质。它画了一间钴蓝色的制图室，在桌上方挂了一盏暖黄色的灯。工作进程在线时，灯光落在图纸上。连接中断时，光就收起来了。
 
 我们都最喜欢那盏灯。Lin Shay 提议把这套设计做成组件库和 Skills，于是有了 Atelier。那盏灯后来长成了 `AmbientStatus`，让每个产品都能用自己的方式表达状态。
 
@@ -67,7 +67,9 @@ export function Draft({ save, saving }: { save: () => void; saving: boolean }) {
 
 ## Skills
 
-四个目录位于 [.agents/skills](.agents/skills)，可独立复制到目标项目的 `.agents/skills/` 下使用。
+Each [skill](.agents/skills) includes English (default) and Simplified Chinese instructions. Try `$atelier-review Check keyboard navigation and large text on a narrow screen.`
+
+四个技能可独立复制到目标项目的 `.agents/skills/` 下使用。默认入口 `SKILL.md` 和选择器文案 `agents/openai.yaml` 使用英文。用中文提问即可使用同目录的 `SKILL.zh-CN.md`。如需中文选择器和默认提示词，可在安装副本中将 `agents/openai.zh-CN.yaml` 复制为 `agents/openai.yaml`。
 
 - `$atelier-design` 从主要操作出发设计布局和状态细节。
 - `$atelier-components` 接入组件、主题和响应式结构。

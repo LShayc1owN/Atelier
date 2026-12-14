@@ -1,18 +1,22 @@
 ---
 name: atelier-review
-description: 对 Atelier Web 界面、组件或候选版本进行设计和交互验收。用户要求 Atelier 审查、发布前检查、无障碍回归或视觉走查时使用，输出可复现的问题与证据。
+description: Review an Atelier web interface, component, or release candidate for design and interaction issues. Use for visual walkthroughs, accessibility regression checks, and pre-release reviews. Report reproducible findings with evidence.
 ---
 
-# Atelier 设计验收
+# Atelier design review
 
-确认验收目标、主要操作、可用的测试数据和支持范围。优先检查真实运行画面与操作路径，再查源码解释问题。仅审查时保留原文件。用户要求修复时，修复后重跑失败路径。
+Use the user’s preferred language, defaulting to English. For Chinese, follow the [Simplified Chinese guide](SKILL.zh-CN.md).
 
-## 最小走查
+Confirm the review target, primary action, available test data, and supported environments. Exercise the running interface first, then use the source to explain issues. Leave files unchanged for review-only requests. When asked to fix an issue, rerun the failing path after the change.
 
-1. 桌面和 320px 窄屏各走一次主要操作。切换浅色、深色，放大根字号至 162.5% 或目标产品上限。检查长名称、错误码、空数据、同名项的阅读和横向溢出。滚动容器内单独检查裁切。
-2. 仅用键盘进行搜索、单选或多选、打开详情、折叠、弹窗与返回。检查可见焦点、输入法、Esc 的作用范围和关闭后的落点。触屏目标参考 44px，桌面参考 40px。验证减少动态效果、对比度、标签和状态播报。自动扫描不能覆盖所有键盘行为。
-3. 让刷新失败、请求乱序、筛选结果改变。确认仍可读取正确对象，关键操作不会误触，恢复后没有重复提交。刷新不应把已读位置和折叠状态一起清空。
-4. 观察第一眼是否找得到当前对象、问题和主要操作。检查过度分卡、无意义标签、装饰性统计、仅靠颜色传意。若有状态场景，验证它与文字和真实数据同步。
-5. 发布验收再用干净消费项目安装实际归档，检查公开导出、CSS、类型和示例，逐个确认 Skills 可发现，标明验证的浏览器和未覆盖范围。
+## Minimum walkthrough
 
-按影响排序报告。每项给出位置、复现步骤、预期与实际、对用户的影响和最小修复。核心路径阻塞、错误对象、数据丢失、键盘陷阱和安装失败优先处理。没有发现阻断项时明确说明已测范围和仍未知的风险。
+1. Complete the main task on desktop and at 320px wide. Try light and dark themes and raise the root font size to 162.5% or the product’s supported maximum. Check readability and horizontal overflow with long names, error codes, empty data, and duplicate names. Inspect scroll containers separately for clipping.
+2. Use only the keyboard to search, select one or more items, open details, collapse sections, use dialogs, and return. Check visible focus, input method composition, which control handles Escape, and where focus lands after closing. Use 44px for touch targets and 40px for desktop targets as reference sizes. Verify reduced motion, contrast, labels, and status announcements. Automated scans cover only part of keyboard behavior.
+3. Force a failed refresh, out-of-order responses, and changes to filtered results. Verify that the correct item remains readable, users cannot accidentally trigger critical actions, and recovery does not duplicate submissions. A refresh should preserve reading position and disclosure state.
+4. Check whether the current item, problem, and primary action are clear at a glance. Look for unnecessary cards, redundant labels, decorative metrics, and information conveyed by color alone. Verify that any visual status cue stays in sync with the text and underlying data.
+5. For a release review, install the actual archive in a clean consumer project. Check public exports, CSS, types, and examples. Verify discovery of each skill. List the browsers tested and any gaps in coverage.
+
+## Report findings by impact
+
+For each issue, give its location, reproduction steps, expected and actual behavior, user impact, and smallest effective fix. Prioritize blocked core tasks, actions on the wrong item, data loss, keyboard traps, and installation failures. If you find no blockers, state what you tested and which risks remain unknown.
